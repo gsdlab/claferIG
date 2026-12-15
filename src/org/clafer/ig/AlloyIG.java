@@ -43,9 +43,13 @@ import edu.mit.csail.sdg.translator.A4Tuple;
 import edu.mit.csail.sdg.translator.A4TupleSet;
 import edu.mit.csail.sdg.translator.TranslateAlloyToKodkod;
 import java.io.EOFException;
+import java.io.FileDescriptor;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.PrintStream;
 import java.io.PrintWriter;
 import java.io.StringWriter;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.FileVisitResult;
 import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
@@ -487,6 +491,10 @@ public final class AlloyIG {
     }
 
     public static void main(String[] args) throws IOException, Err {
+        // The messages to and from claferIG are UTF-8, whatever the locale, and so are the warnings,
+        // which quote the model. Everything written to System.out goes through Util's stream.
+        System.setOut(Util.output);
+        System.setErr(new PrintStream(new FileOutputStream(FileDescriptor.err), true, StandardCharsets.UTF_8));
         // Alloy logs its progress at the info level and warns whenever a native solver is garbage collected.
         System.setProperty("org.slf4j.simpleLogger.defaultLogLevel", "error");
         // Alloy leaves its temporary files behind, e.g., Kodkod's logs of large models. ClaferIG gives each

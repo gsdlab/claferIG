@@ -11,9 +11,12 @@ import edu.mit.csail.sdg.ast.ExprUnary;
 import edu.mit.csail.sdg.ast.Sig;
 import java.io.BufferedReader;
 import java.io.EOFException;
+import java.io.FileDescriptor;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
@@ -25,8 +28,11 @@ import java.util.ListIterator;
  */
 public class Util {
 
-    private static final BufferedReader input = new BufferedReader(new InputStreamReader(System.in));
-    private static final PrintStream output = System.out;
+    // The messages to and from claferIG are UTF-8, whatever the locale (claferIG sets its pipes to
+    // UTF-8 too), and their lengths count characters as claferIG does: code points, so that a
+    // character outside the BMP, e.g., an emoji in a comment of the model, is one, not two.
+    private static final BufferedReader input = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
+    static final PrintStream output = new PrintStream(new FileOutputStream(FileDescriptor.out), true, StandardCharsets.UTF_8);
     private static final Field isOne;
     private static final Field isLone;
     private static final Field isSome;
@@ -124,19 +130,25 @@ public class Util {
         }
         int length = Integer.parseInt(line);
 
-        char[] buf = new char[length];
-        int off = 0;
-
-        while (off < length) {
-            int l = input.read(buf, off, length - off);
-            if (l == -1) {
-                throw new EOFException();
+        // length code points: a high surrogate brings its low surrogate with it
+        StringBuilder buf = new StringBuilder(length);
+        for (int i = 0; i < length; i++) {
+            char c = readChar();
+            buf.append(c);
+            if (Character.isHighSurrogate(c)) {
+                buf.append(readChar());
             }
-
-            off += l;
         }
 
-        return new String(buf);
+        return buf.toString();
+    }
+
+    private static char readChar() throws IOException {
+        int c = input.read();
+        if (c == -1) {
+            throw new EOFException();
+        }
+        return (char) c;
     }
 
     public static void writeMessage(int message) throws IOException {
@@ -144,8 +156,9 @@ public class Util {
     }
 
     public static void writeMessage(String message) throws IOException {
-        output.println(message.length());
+        output.println(message.codePointCount(0, message.length()));
         output.print(message);
+        output.flush();
     }
 
     public static Sig findSig(String name, Iterable<Sig> sigs) {

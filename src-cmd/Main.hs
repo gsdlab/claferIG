@@ -44,7 +44,9 @@ import Prelude hiding (all)
 import System.Console.CmdArgs
 import System.Directory
 import System.FilePath
-import System.IO (hFlush, stdout)
+import GHC.IO.Encoding (setLocaleEncoding)
+import System.IO (hFlush, hSetEncoding, stderr, stdin, stdout, utf8)
+import Language.Clafer.IG.Utf8 (writeFileUtf8)
 
 claferIGArgsDef :: IGArgs
 claferIGArgsDef = IGArgs {
@@ -76,6 +78,9 @@ claferIGArgsDef = IGArgs {
 main :: IO ()
 main =
     do
+        -- the model, the instances and the messages are UTF-8, also under LANG=C, as in clafer
+        setLocaleEncoding utf8
+        mapM_ (`hSetEncoding` utf8) [stdin, stdout, stderr]
         args' <- cmdArgs claferIGArgsDef
         let
             bw = bitwidth args'
@@ -214,6 +219,6 @@ saveAll maxInstances' nextFile =
                               else if dot claferIGArgs'
                               then solutionDot modelSolution'
                               else solutionText modelSolution'
-                liftIO $ writeFile file' output'
+                liftIO $ writeFileUtf8 file' output'
                 saveAll (subtract 1 <$> maxInstances') nextFile
             _ -> return ()

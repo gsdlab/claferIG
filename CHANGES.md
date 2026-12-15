@@ -1,3 +1,10 @@
+##### ClaferIG Version 0.6.1, unreleased
+
+* Models with Unicode text work, also when the locale is not UTF-8, e.g., under `LANG=C` (gsdlab/clafer#130):
+  * The messages to and from alloyIG are UTF-8 on both ends, and their lengths count code points on both ends; alloyIG counted UTF-16 code units, so an emoji, e.g., in a comment of an Alloy escape block, desynchronized them (`hGetLine: end of file`), and under `LANG=C` any character outside ASCII stopped claferIG (`cannot encode character`).
+  * The Alloy solutions that `--alloy-solution` reads and the saved instances and graphs (`--all`, the commands `v` and `dot`) are UTF-8; a solution file may start with a byte order mark. The `claferIG` command sets its standard input, output and errors to UTF-8, as `clafer` does.
+  * Test case `UnicodeModel` (model tests), which also passes under `LANG=C`.
+
 ##### ClaferIG Version 0.6.0, Nov 29, 2026
 
 Minor release with Clafer 0.6.0.

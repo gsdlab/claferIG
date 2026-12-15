@@ -27,6 +27,7 @@ import Language.Clafer.IG.ClaferIG
 import Language.Clafer.IG.ClaferModel
 import Language.Clafer.IG.CommandLine
 import Language.Clafer.IG.SolutionView
+import Language.Clafer.IG.Utf8 (writeFileUtf8)
 import Control.Concurrent (threadDelay)
 import Control.Monad
 import Control.Monad.IO.Class
@@ -247,6 +248,20 @@ checkLifetimes dir model strategy scope traceLength = do
 -- | A clafer whose UID cannot be an Alloy name, e.g., sig, has a sig of its own, this/sig_1, and so
 --   does r_x next to x (r_x is the relation of x); claferIG translates between the UIDs and the
 --   sigs, and shows the clafers by their names.
+-- | The messages to and from alloyIG are UTF-8 whatever the locale, and their lengths count
+--   code points on both ends: an emoji, outside the BMP, in an Alloy escape block does not
+--   desynchronize them (before: "hGetLine: end of file"), and a Unicode string value comes back
+--   as written. Under LANG=C, it also fails without UTF-8 pipes ("cannot encode character").
+case_UnicodeModel :: Assertion
+case_UnicodeModel = do
+    dir <- testDir "UnicodeModel"
+    writeFileUtf8 (dir </> "unicode.cfr") $ unlines
+        [ "// zażółć 😀", "A -> string = \"zażółć 😀\"", "[alloy|", "// zażółć 😀", "|]" ]
+    result <- runClaferIGT (defaultIGArgs $ dir </> "unicode.cfr") $ solve >> next
+    case fromRight result of
+        Instance solution _ -> ("\"zażółć 😀\"" `isInfixOf` solutionText solution) @? solutionText solution
+        _ -> assertFailure "An instance"
+
 case_AlloyNamesOfUIDs :: Assertion
 case_AlloyNamesOfUIDs = do
     dir <- testDir "AlloyNamesOfUIDs"
