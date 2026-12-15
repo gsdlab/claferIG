@@ -105,6 +105,7 @@ import Data.Maybe
 import Data.Data
 import Language.Clafer.IG.Version (claferIGVersion)
 import Prelude
+import Language.Clafer.IG.Utf8 (readFileUtf8)
 
 data IGArgs = IGArgs {
     all :: Maybe Integer,
@@ -294,12 +295,7 @@ inFiles files (ClaferErrs errs') = ClaferErrs $ map inFile errs'
 
 
 strictReadFile :: FilePath -> IO String
-strictReadFile filePath =
-    do
-        contents <- readFile filePath
-        -- readFile is lazy. Force it to evaluate by mapping over everything doing nothing
-        mapM_ return contents
-        return contents
+strictReadFile = readFileUtf8
 
 
 getAlloyModel :: MonadIO m => ClaferIGT m String
