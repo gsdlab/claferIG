@@ -37,8 +37,9 @@ import Language.Clafer.IG.Process
 import Prelude
 import System.Directory (createDirectory, doesFileExist, getTemporaryDirectory, removeFile)
 import System.Environment (getEnvironment)
+import System.FilePath ((</>))
 import System.IO (hClose, openTempFile)
-import System.Info (os)
+import System.Info (arch, os)
 
 -- | An interface to the Alloy Analyzer
 
@@ -89,11 +90,11 @@ runAlloyIGT :: MonadIO m => AlloyIGT m a -> m a
 runAlloyIGT run =
     do
         execPath <- liftIO $ executableDirectory
-        -- The minisat prover built with optimization, if it is installed next to claferIG;
-        -- otherwise Alloy uses its own build, which is much slower.
-        let prover = execPath ++ "lib/" ++ (if os == "darwin" then "libminisatprover.dylib" else "libminisatprover.so")
-        hasProver <- liftIO $ doesFileExist prover
-        let proverArg = ["-Dalloy.native.lib.minisatprover=" ++ prover | hasProver]
+        -- The minisat prover built with optimization for this OS and CPU, if it is installed next
+        -- to claferIG in lib/<os>-<arch>/; otherwise Alloy uses its own build, which is much slower.
+        let prover = proverLibrary execPath
+        hasProver <- liftIO $ maybe (return False) doesFileExist prover
+        let proverArg = ["-Dalloy.native.lib.minisatprover=" ++ p | hasProver, Just p <- [prover]]
         tmpdir <- liftIO newSessionTmpdir
         environment <- liftIO getEnvironment
         let tmpdirArgs = ["-Djava.io.tmpdir=" ++ tmpdir, "-Dclafer.ig.sessionTmpdir=true"]
@@ -103,6 +104,19 @@ runAlloyIGT run =
         runReaderT (evalStateT (unwrap run) Nothing) (proce, tmpdir)
     where
     unwrap (AlloyIGT a) = a
+
+
+-- | The optimized minisat prover for this OS and CPU in lib/<os>-<arch>/ of the given folder,
+-- where the clafer-tools bundles install it; Nothing on a platform without one.
+proverLibrary :: FilePath -> Maybe FilePath
+proverLibrary dir = (\(platform, library) -> dir </> "lib" </> platform </> library) <$> case (os, arch) of
+    ("linux", "x86_64") -> Just ("linux-x86_64", "libminisatprover.so")
+    ("linux", "aarch64") -> Just ("linux-aarch64", "libminisatprover.so")
+    ("darwin", "aarch64") -> Just ("macos-arm64", "libminisatprover.dylib")
+    ("darwin", "x86_64") -> Just ("macos-x86_64", "libminisatprover.dylib")
+    ("mingw32", "x86_64") -> Just ("windows-x86_64", "minisatprover.dll")
+    ("mingw32", "aarch64") -> Just ("windows-arm64", "minisatprover.dll")
+    _ -> Nothing
 
 
 -- | A new folder for the temporary files of Alloy, which alloyIG removes when it exits.

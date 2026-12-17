@@ -1,5 +1,6 @@
 ##### ClaferIG Version 0.6.1, unreleased
 
+* The optimized MiniSat prover is in `lib/<os>-<arch>/` next to the executable, e.g., `lib/linux-x86_64/libminisatprover.so`, for Linux, macOS and Windows on x86_64 and arm64, instead of `lib/libminisatprover.so`. ClaferIG no longer builds it: `native/minisatprover` and the `Makefile` targets that cloned and built it are removed, and the binary distributions of clafer-tools ship the library. Without it, ClaferIG and its tests use Alloy's own build.
 * Models with Unicode text work, also when the locale is not UTF-8, e.g., under `LANG=C` (gsdlab/clafer#130):
   * The messages to and from alloyIG are UTF-8 on both ends, and their lengths count code points on both ends; alloyIG counted UTF-16 code units, so an emoji, e.g., in a comment of an Alloy escape block, desynchronized them (`hGetLine: end of file`), and under `LANG=C` any character outside ASCII stopped claferIG (`cannot encode character`).
   * The Alloy solutions that `--alloy-solution` reads and the saved instances and graphs (`--all`, the commands `v` and `dot`) are UTF-8; a solution file may start with a byte order mark. The `claferIG` command sets its standard input, output and errors to UTF-8, as `clafer` does.
