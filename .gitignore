@@ -15,5 +15,3 @@ tools
 stack.yaml.lock
 cabal.sandbox.config
 tags
-native/minisatprover/repo
-lib

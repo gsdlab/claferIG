@@ -25,7 +25,7 @@ Regardless of the installation method, the following are required:
 * [Java](https://adoptium.net) 17 or newer, 64-bit (a runtime is enough)
 * `alloyIG.jar` (in this repository) and [Alloy 6.2.0](https://github.com/AlloyTools/org.alloytools.alloy/releases/tag/v6.2.0) (`alloy6.2.0.jar`), in the directory of the `claferIG` executable
   * Alloy includes the MiniSat solver with UnSAT cores for Linux and macOS; on Windows, ClaferIG generates instances but cannot compute UnSAT cores and near-miss instances
-  * the MiniSat build in Alloy 6.2.0 is several times slower than the one in Alloy 4.2 because it is compiled without optimization ([AlloyTools/org.alloytools.alloy#352](https://github.com/AlloyTools/org.alloytools.alloy/issues/352)); ClaferIG uses `lib/libminisatprover.so` (`.dylib` on macOS) in the directory of its executable instead, if present. `make` builds it from source.
+  * the MiniSat build in Alloy 6.2.0 is several times slower than the one in Alloy 4.2 because it is compiled without optimization ([AlloyTools/org.alloytools.alloy#352](https://github.com/AlloyTools/org.alloytools.alloy/issues/352)); ClaferIG uses an optimized build for the current OS and CPU in `lib/<os>-<arch>/` in the directory of its executable instead, if present: `lib/linux-x86_64/libminisatprover.so`, `lib/linux-aarch64/libminisatprover.so`, `lib/macos-arm64/libminisatprover.dylib`, `lib/macos-x86_64/libminisatprover.dylib`, `lib/windows-x86_64/minisatprover.dll` or `lib/windows-arm64/minisatprover.dll`. The binary distributions include it; ClaferIG does not build it.
 
 The Clafer compiler is part of `claferIG`: the executable `clafer` is not needed.
 
@@ -35,7 +35,7 @@ ClaferIG looks for the jars and `lib/` in the directory of its executable, after
 
 Binary distributions of Clafer Tools (`clafer`, `claferIG`, and `chocosolver` with the jars they need; Linux x86-64 for the recent releases)
 can be downloaded from [Clafer Tools - Binary Distributions](https://wiselab.uwaterloo.ca/clafer-tools-binary-distributions/).
-They include `alloyIG.jar`, `alloy6.2.0.jar`, and the optimized `lib/libminisatprover.so`.
+They include `alloyIG.jar`, `alloy6.2.0.jar`, and the optimized `lib/linux-x86_64/libminisatprover.so`.
 
 1. Download the binaries and unpack them into a `<target directory>` of your choice.
 2. Add the `<target directory>` to your system path so that the executables can be found.
@@ -104,7 +104,7 @@ Development versions from branches `develop` should work well together but this 
 3. in `<source directory>/claferIG`, execute `stack setup`. This will install all dependencies, build tools, and MSYS2 (on Windows).
 4. `cd <source directory>/claferIG`
   * `make`
-  * this also builds the optimized MiniSat solver with UnSAT cores in `lib/`, which needs `git`, `cmake`, a C++ compiler and a JDK
+  * this uses Alloy's own MiniSat solver with UnSAT cores; for the optimized one, copy `lib/` of a binary distribution next to the executable
 
 ### Installation
 
