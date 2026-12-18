@@ -287,7 +287,7 @@ Two commands explore other traces than the next one:
 The command `check` checks the assertions of the model, also the nested ones and those of temporal models, one by one. An assertion holds for all the solutions within the scopes and the maximum trace length, so `No counterexample` does not prove it for larger scopes or longer traces. A counterexample is shown like any other solution, and the next solution of the model stays as it is. Checking a large model can take much longer than generating a solution; lower the maximum trace length (`tl`) to get a faster answer. `check <number>` checks only the assertions on that line, or all of them if the number is not positive.
 
 ```
-claferIG> check
+Alloy> check
 No counterexample: tl.off => X tl.on (TrafficLight.cfr:13:10)
 Counterexample of: never tl.off (TrafficLight.cfr:12:10)
 === Trace 3 Begin ===
