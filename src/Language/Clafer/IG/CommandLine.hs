@@ -600,7 +600,7 @@ runCommandLine =
 
     nextLoop context =
         do
-            minput <- getInputLine "claferIG> "
+            minput <- getInputLine "Alloy> "
             case minput of
                 Nothing -> loop Quit context
                 Just input ->
