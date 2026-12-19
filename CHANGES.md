@@ -1,5 +1,6 @@
 ##### ClaferIG Version 0.6.1, unreleased
 
+* ClaferIG also passes the optimized build of MiniSat in `lib/<os>-<arch>/` to Alloy, e.g., `lib/linux-x86_64/libminisat.so`, if it is there. Alloy solves next, check, fork and config with MiniSat, not the prover, so they used Alloy's own, unoptimized build even with the optimized prover.
 * The prompt of the interactive mode is `Alloy> `, as clafersg's Alloy REPL has it, instead of `claferIG> `; the clafersg REPLs are `Choco> `, `Alloy> ` and `Z3> `.
 * The optimized MiniSat prover is in `lib/<os>-<arch>/` next to the executable, e.g., `lib/linux-x86_64/libminisatprover.so`, for Linux, macOS and Windows on x86_64 and arm64, instead of `lib/libminisatprover.so`. ClaferIG no longer builds it: `native/minisatprover` and the `Makefile` targets that cloned and built it are removed, and the binary distributions of clafer-tools ship the library. Without it, ClaferIG and its tests use Alloy's own build.
 * Models with Unicode text work, also when the locale is not UTF-8, e.g., under `LANG=C` (gsdlab/clafer#130):

@@ -25,7 +25,7 @@ Regardless of the installation method, the following are required:
 * [Java](https://adoptium.net) 17 or newer, 64-bit (a runtime is enough)
 * `alloyIG.jar` (in this repository) and [Alloy 6.2.0](https://github.com/AlloyTools/org.alloytools.alloy/releases/tag/v6.2.0) (`alloy6.2.0.jar`), in the directory of the `claferIG` executable
   * Alloy includes the MiniSat solver with UnSAT cores for Linux and macOS; on Windows, ClaferIG generates instances but cannot compute UnSAT cores and near-miss instances
-  * the MiniSat build in Alloy 6.2.0 is several times slower than the one in Alloy 4.2 because it is compiled without optimization ([AlloyTools/org.alloytools.alloy#352](https://github.com/AlloyTools/org.alloytools.alloy/issues/352)); ClaferIG uses an optimized build for the current OS and CPU in `lib/<os>-<arch>/` in the directory of its executable instead, if present: `lib/linux-x86_64/libminisatprover.so`, `lib/linux-aarch64/libminisatprover.so`, `lib/macos-arm64/libminisatprover.dylib`, `lib/macos-x86_64/libminisatprover.dylib`, `lib/windows-x86_64/minisatprover.dll` or `lib/windows-arm64/minisatprover.dll`. The binary distributions include it; ClaferIG does not build it.
+  * the MiniSat build in Alloy 6.2.0 is several times slower than the one in Alloy 4.2 because it is compiled without optimization ([AlloyTools/org.alloytools.alloy#352](https://github.com/AlloyTools/org.alloytools.alloy/issues/352)); ClaferIG uses optimized builds of the MiniSat prover (the first solve and the unsat cores) and of MiniSat (next, check, fork and config) for the current OS and CPU in `lib/<os>-<arch>/` in the directory of its executable instead, each if present: `libminisatprover.so` and `libminisat.so` in `lib/linux-x86_64/` or `lib/linux-aarch64/`, `libminisatprover.dylib` and `libminisat.dylib` in `lib/macos-arm64/` or `lib/macos-x86_64/`, and `minisatprover.dll` and `minisat.dll` in `lib/windows-x86_64/` or `lib/windows-arm64/`. The binary distributions include them; ClaferIG does not build them.
 
 The Clafer compiler is part of `claferIG`: the executable `clafer` is not needed.
 
@@ -35,7 +35,7 @@ ClaferIG looks for the jars and `lib/` in the directory of its executable, after
 
 Binary distributions of Clafer Tools (`clafer`, `claferIG`, and `chocosolver` with the jars they need; Linux x86-64 for the recent releases)
 can be downloaded from [Clafer Tools - Binary Distributions](https://wiselab.uwaterloo.ca/clafer-tools-binary-distributions/).
-They include `alloyIG.jar`, `alloy6.2.0.jar`, and the optimized `lib/linux-x86_64/libminisatprover.so`.
+They include `alloyIG.jar`, `alloy6.2.0.jar`, and the optimized `lib/linux-x86_64/libminisatprover.so` and `lib/linux-x86_64/libminisat.so`.
 
 1. Download the binaries and unpack them into a `<target directory>` of your choice.
 2. Add the `<target directory>` to your system path so that the executables can be found.
