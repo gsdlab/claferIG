@@ -1,4 +1,4 @@
-##### ClaferIG Version 0.6.1, unreleased
+##### ClaferIG Version 0.6.1, Dec 22, 2026
 
 * ClaferIG also passes the optimized build of MiniSat in `lib/<os>-<arch>/` to Alloy, e.g., `lib/linux-x86_64/libminisat.so`, if it is there. Alloy solves next, check, fork and config with MiniSat, not the prover, so they used Alloy's own, unoptimized build even with the optimized prover.
 * The prompt of the interactive mode is `Alloy> `, as clafersg's Alloy REPL has it, instead of `claferIG> `; the clafersg REPLs are `Choco> `, `Alloy> ` and `Z3> `.
