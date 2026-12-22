@@ -37,8 +37,9 @@ import Language.Clafer.IG.Process
 import Prelude
 import System.Directory (createDirectory, doesFileExist, getTemporaryDirectory, removeFile)
 import System.Environment (getEnvironment)
+import System.FilePath ((</>))
 import System.IO (hClose, openTempFile)
-import System.Info (os)
+import System.Info (arch, os)
 
 -- | An interface to the Alloy Analyzer
 
@@ -89,11 +90,12 @@ runAlloyIGT :: MonadIO m => AlloyIGT m a -> m a
 runAlloyIGT run =
     do
         execPath <- liftIO $ executableDirectory
-        -- The minisat prover built with optimization, if it is installed next to claferIG;
-        -- otherwise Alloy uses its own build, which is much slower.
-        let prover = execPath ++ "lib/" ++ (if os == "darwin" then "libminisatprover.dylib" else "libminisatprover.so")
-        hasProver <- liftIO $ doesFileExist prover
-        let proverArg = ["-Dalloy.native.lib.minisatprover=" ++ prover | hasProver]
+        -- Alloy's minisat prover and minisat built with optimization for this OS and CPU, each if it
+        -- is installed next to claferIG in lib/<os>-<arch>/; otherwise Alloy uses its own builds,
+        -- which are much slower. The prover gives the first solve and the unsat cores, and minisat
+        -- the solves without them (next, check, fork and config).
+        installed <- liftIO $ filterM (doesFileExist . snd) (solverLibraries execPath)
+        let proverArg = ["-Dalloy.native.lib." ++ solver ++ "=" ++ library | (solver, library) <- installed]
         tmpdir <- liftIO newSessionTmpdir
         environment <- liftIO getEnvironment
         let tmpdirArgs = ["-Djava.io.tmpdir=" ++ tmpdir, "-Dclafer.ig.sessionTmpdir=true"]
@@ -103,6 +105,23 @@ runAlloyIGT run =
         runReaderT (evalStateT (unwrap run) Nothing) (proce, tmpdir)
     where
     unwrap (AlloyIGT a) = a
+
+
+-- | The optimized minisat prover and minisat for this OS and CPU in lib/<os>-<arch>/ of the given
+-- folder, where the clafer-tools bundles install them, each with the name of Alloy's system property
+-- alloy.native.lib.<name>; none on a platform without them.
+solverLibraries :: FilePath -> [(String, FilePath)]
+solverLibraries dir = case (os, arch) of
+    ("linux", "x86_64") -> both "linux-x86_64" "lib" ".so"
+    ("linux", "aarch64") -> both "linux-aarch64" "lib" ".so"
+    ("darwin", "aarch64") -> both "macos-arm64" "lib" ".dylib"
+    ("darwin", "x86_64") -> both "macos-x86_64" "lib" ".dylib"
+    ("mingw32", "x86_64") -> both "windows-x86_64" "" ".dll"
+    ("mingw32", "aarch64") -> both "windows-arm64" "" ".dll"
+    _ -> []
+    where
+    both platform prefix extension =
+        [(solver, dir </> "lib" </> platform </> (prefix ++ solver ++ extension)) | solver <- ["minisatprover", "minisat"]]
 
 
 -- | A new folder for the temporary files of Alloy, which alloyIG removes when it exits.

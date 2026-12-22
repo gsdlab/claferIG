@@ -44,6 +44,10 @@ pipeProcess exec args environment =
         let process = (proc exec args) { std_in = CreatePipe, std_out = CreatePipe, env = Just environment }
         (Just stdIn', Just stdOut', _, proceHandle) <- createProcess process
         hSetNewlineMode stdIn' noNewlineTranslation
+        -- UTF-8 on both ends whatever the locale: alloyIG reads and writes UTF-8, and the
+        -- length of a message counts characters (code points) on both ends
+        hSetEncoding stdIn' utf8
+        hSetEncoding stdOut' utf8
         return $ Process stdIn' stdOut' proceHandle -- Pipe always has a handle according to docs
 
 

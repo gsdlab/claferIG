@@ -1,6 +1,6 @@
 # Clafer Instance Generator
 
-##### v0.6.0
+##### v0.6.1
 
 [Clafer](http://clafer.org) is a powerful (equivalent to first-order predicate logic) yet lightweight structural modeling language. Despite simplicity and conciseness of Clafer, writing correct models remains challenging due to hard-to-predict interactions among all constraints expressed in the model.
 
@@ -25,7 +25,7 @@ Regardless of the installation method, the following are required:
 * [Java](https://adoptium.net) 17 or newer, 64-bit (a runtime is enough)
 * `alloyIG.jar` (in this repository) and [Alloy 6.2.0](https://github.com/AlloyTools/org.alloytools.alloy/releases/tag/v6.2.0) (`alloy6.2.0.jar`), in the directory of the `claferIG` executable
   * Alloy includes the MiniSat solver with UnSAT cores for Linux and macOS; on Windows, ClaferIG generates instances but cannot compute UnSAT cores and near-miss instances
-  * the MiniSat build in Alloy 6.2.0 is several times slower than the one in Alloy 4.2 because it is compiled without optimization ([AlloyTools/org.alloytools.alloy#352](https://github.com/AlloyTools/org.alloytools.alloy/issues/352)); ClaferIG uses `lib/libminisatprover.so` (`.dylib` on macOS) in the directory of its executable instead, if present. `make` builds it from source.
+  * the MiniSat build in Alloy 6.2.0 is several times slower than the one in Alloy 4.2 because it is compiled without optimization ([AlloyTools/org.alloytools.alloy#352](https://github.com/AlloyTools/org.alloytools.alloy/issues/352)); ClaferIG uses optimized builds of the MiniSat prover (the first solve and the unsat cores) and of MiniSat (next, check, fork and config) for the current OS and CPU in `lib/<os>-<arch>/` in the directory of its executable instead, each if present: `libminisatprover.so` and `libminisat.so` in `lib/linux-x86_64/` or `lib/linux-aarch64/`, `libminisatprover.dylib` and `libminisat.dylib` in `lib/macos-arm64/` or `lib/macos-x86_64/`, and `minisatprover.dll` and `minisat.dll` in `lib/windows-x86_64/` or `lib/windows-arm64/`. The binary distributions include them; ClaferIG does not build them.
 
 The Clafer compiler is part of `claferIG`: the executable `clafer` is not needed.
 
@@ -35,7 +35,7 @@ ClaferIG looks for the jars and `lib/` in the directory of its executable, after
 
 Binary distributions of Clafer Tools (`clafer`, `claferIG`, and `chocosolver` with the jars they need; Linux x86-64 for the recent releases)
 can be downloaded from [Clafer Tools - Binary Distributions](https://wiselab.uwaterloo.ca/clafer-tools-binary-distributions/).
-They include `alloyIG.jar`, `alloy6.2.0.jar`, and the optimized `lib/libminisatprover.so`.
+They include `alloyIG.jar`, `alloy6.2.0.jar`, and the optimized `lib/linux-x86_64/libminisatprover.so` and `lib/linux-x86_64/libminisat.so`.
 
 1. Download the binaries and unpack them into a `<target directory>` of your choice.
 2. Add the `<target directory>` to your system path so that the executables can be found.
@@ -104,7 +104,7 @@ Development versions from branches `develop` should work well together but this 
 3. in `<source directory>/claferIG`, execute `stack setup`. This will install all dependencies, build tools, and MSYS2 (on Windows).
 4. `cd <source directory>/claferIG`
   * `make`
-  * this also builds the optimized MiniSat solver with UnSAT cores in `lib/`, which needs `git`, `cmake`, a C++ compiler and a JDK
+  * this uses Alloy's own MiniSat solver with UnSAT cores; for the optimized one, copy `lib/` of a binary distribution next to the executable
 
 ### Installation
 
@@ -129,7 +129,7 @@ Clafer Instance Generator can be used in interactive and batch modes, as well as
 (As printed by `claferIG --help`)
 
 ```
-ClaferIG v0.6.0.2026-11-29
+ClaferIG v0.6.1.2026-12-22
 
 claferig [OPTIONS] FILE
 
@@ -287,7 +287,7 @@ Two commands explore other traces than the next one:
 The command `check` checks the assertions of the model, also the nested ones and those of temporal models, one by one. An assertion holds for all the solutions within the scopes and the maximum trace length, so `No counterexample` does not prove it for larger scopes or longer traces. A counterexample is shown like any other solution, and the next solution of the model stays as it is. Checking a large model can take much longer than generating a solution; lower the maximum trace length (`tl`) to get a faster answer. `check <number>` checks only the assertions on that line, or all of them if the number is not positive.
 
 ```
-claferIG> check
+Alloy> check
 No counterexample: tl.off => X tl.on (TrafficLight.cfr:13:10)
 Counterexample of: never tl.off (TrafficLight.cfr:12:10)
 === Trace 3 Begin ===
@@ -337,7 +337,7 @@ In the interactive mode, the users can invoke the following commands by pressing
 
 ```
 ------------------------------
-| ClaferIG v0.6.0.2026-11-29 |
+| ClaferIG v0.6.1.2026-12-22 |
 ------------------------------
 
 You can invoke the following commands as indicated by single quotes:

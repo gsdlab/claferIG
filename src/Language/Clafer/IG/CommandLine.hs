@@ -54,6 +54,7 @@ import System.IO
 import GHC.Float
 import qualified Text.Parsec.Error as E
 import Prelude
+import Language.Clafer.IG.Utf8 (writeFileUtf8)
 
 data AutoComplete
     = Auto_Command
@@ -246,7 +247,7 @@ runCommandLine =
                     claferModelFile' <- lift getModelFileName
                     let saveName = claferModelFile' ++ "." ++ show (length solutions) ++ ".dot"
                     qNameMaps' <- lift getQNameMaps
-                    liftIO $ writeFile saveName $ if diffView context
+                    liftIO $ writeFileUtf8 saveName $ if diffView context
                         then solutionDiffDot (lpqName qNameMaps') solution
                         else solutionDot solution
                     outputStrLn $ "Saved to " ++ saveName
@@ -599,7 +600,7 @@ runCommandLine =
 
     nextLoop context =
         do
-            minput <- getInputLine "claferIG> "
+            minput <- getInputLine "Alloy> "
             case minput of
                 Nothing -> loop Quit context
                 Just input ->
@@ -613,7 +614,7 @@ runCommandLine =
         claferModelFile' <- lift getModelFileName
         let
             saveName = claferModelFile' ++ "." ++ (show counter) ++ ".data"
-        liftIO $ writeFile saveName (solutionText c)
+        liftIO $ writeFileUtf8 saveName (solutionText c)
         outputStrLn $ "Saved to " ++ saveName
         save cs (counter + 1)
 
