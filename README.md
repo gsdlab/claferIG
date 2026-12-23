@@ -1,6 +1,6 @@
 # Clafer Instance Generator
 
-##### v0.6.1
+##### v0.6.2
 
 [Clafer](http://clafer.org) is a powerful (equivalent to first-order predicate logic) yet lightweight structural modeling language. Despite simplicity and conciseness of Clafer, writing correct models remains challenging due to hard-to-predict interactions among all constraints expressed in the model.
 
@@ -129,7 +129,7 @@ Clafer Instance Generator can be used in interactive and batch modes, as well as
 (As printed by `claferIG --help`)
 
 ```
-ClaferIG v0.6.1.2026-12-22
+ClaferIG v0.6.2.2026-12-23
 
 claferig [OPTIONS] FILE
 
@@ -337,7 +337,7 @@ In the interactive mode, the users can invoke the following commands by pressing
 
 ```
 ------------------------------
-| ClaferIG v0.6.1.2026-12-22 |
+| ClaferIG v0.6.2.2026-12-23 |
 ------------------------------
 
 You can invoke the following commands as indicated by single quotes:
