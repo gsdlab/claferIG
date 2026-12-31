@@ -1,5 +1,5 @@
 # for GHC-9.12.5
-resolver: lts-25.2
+resolver: lts-25.3
 
 flags:
   # The test suites that need the models in the repositories (and Alloy for claferIG).
