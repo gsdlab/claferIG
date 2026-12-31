@@ -375,7 +375,7 @@ hasTrace dir scope model = snd <$> checkLifetimes dir model Simple scope 10
 
 -- | s must follow every p between q and r, not only a p at q; s must precede p from the first q,
 --   not from a later q, so at the top level, where a pattern holds in every state, every q starts
---   the scope (kbak/clafer-semantics#127).
+--   the scope (gsdlab/clafer-semantics#127).
 patternScopes :: TestTree
 patternScopes = testGroup "PatternScopes" $ zipWith test [1 :: Int ..]
     -- q, then p, then r: p needs s before r
@@ -398,7 +398,7 @@ patternScopes = testGroup "PatternScopes" $ zipWith test [1 :: Int ..]
 
 -- | finalref fixes the target of each instance, finaltarget the set of targets of the instances
 --   in their parent, so they may swap targets, but a new instance points to an old target; final
---   fixes both (kbak/clafer-semantics#127).
+--   fixes both (gsdlab/clafer-semantics#127).
 finalTarget :: TestTree
 finalTarget = testGroup "FinalTarget"
     [ testCase "its own reference" $ finalTargetOf "own" ("", " -> E")

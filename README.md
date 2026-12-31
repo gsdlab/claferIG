@@ -1,6 +1,6 @@
 # Clafer Instance Generator
 
-##### v0.6.1
+##### v0.7.0
 
 [Clafer](http://clafer.org) is a powerful (equivalent to first-order predicate logic) yet lightweight structural modeling language. Despite simplicity and conciseness of Clafer, writing correct models remains challenging due to hard-to-predict interactions among all constraints expressed in the model.
 
@@ -49,7 +49,7 @@ Either way, the jars are installed separately, into the directory of the executa
 
 Dependencies
 
-* `ghc-9.6.7` or `ghc-9.12.4`
+* `ghc-9.6.7` or `ghc-9.12.5`
 * `cabal-install-3.10.3` or newer
 
 1. Use [`ghcup`](https://www.haskell.org/ghcup/) to install `ghc` and `cabal`
@@ -129,7 +129,7 @@ Clafer Instance Generator can be used in interactive and batch modes, as well as
 (As printed by `claferIG --help`)
 
 ```
-ClaferIG v0.6.1.2026-12-22
+ClaferIG v0.7.0.2026-12-31
 
 claferig [OPTIONS] FILE
 
@@ -337,7 +337,7 @@ In the interactive mode, the users can invoke the following commands by pressing
 
 ```
 ------------------------------
-| ClaferIG v0.6.1.2026-12-22 |
+| ClaferIG v0.7.0.2026-12-31 |
 ------------------------------
 
 You can invoke the following commands as indicated by single quotes:
