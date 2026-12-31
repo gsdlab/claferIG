@@ -129,7 +129,7 @@ Clafer Instance Generator can be used in interactive and batch modes, as well as
 (As printed by `claferIG --help`)
 
 ```
-ClaferIG v0.6.2.2026-12-23
+ClaferIG v0.6.2.2026-12-31
 
 claferig [OPTIONS] FILE
 
@@ -337,7 +337,7 @@ In the interactive mode, the users can invoke the following commands by pressing
 
 ```
 ------------------------------
-| ClaferIG v0.6.2.2026-12-23 |
+| ClaferIG v0.6.2.2026-12-31 |
 ------------------------------
 
 You can invoke the following commands as indicated by single quotes:

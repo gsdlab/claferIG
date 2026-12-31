@@ -1,4 +1,4 @@
-##### ClaferIG Version 0.6.2, Unreleased
+##### ClaferIG Version 0.6.2, Dec 31, 2026
 
 * Builds with GHC 9.12.5 (Stackage lts-25.2).
 
