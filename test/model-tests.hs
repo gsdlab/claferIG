@@ -262,6 +262,34 @@ case_UnicodeModel = do
         Instance solution _ -> ("\"zażółć 😀\"" `isInfixOf` solutionText solution) @? solutionText solution
         _ -> assertFailure "An instance"
 
+-- | A clafer that inherits its reference to string has its text, not its number, and one that
+--   inherits a reference to integer its number, in an instance, in a trace and in the JSON.
+case_InheritedStrings :: Assertion
+case_InheritedStrings = do
+    dir <- testDir "InheritedStrings"
+    let
+        model =
+            [ "abstract Named -> string", "abstract Person : Named", "ann : Person = \"Ann \\\"A\\\"\""
+            , "abstract Team", "    abstract member -> string *", "dev : Team", "    joe : member = \"Joe\""
+            , "bob -> string = \"Bob\"", "abstract Size -> integer", "small : Size = 0" ]
+    forM_ [("static.cfr", []), ("dynamic.cfr", ["flag ?", "[ sometime flag ]"])] $ \(name, more) -> do
+        writeFile (dir </> name) $ unlines $ model ++ more
+        result <- runClaferIGT (defaultIGArgs $ dir </> name) $ do
+            solve
+            solution <- next
+            uidIClaferMap' <- getUIDIClaferMap
+            return (solution, uidIClaferMap')
+        case fromRight result of
+            (Instance solution _, uidIClaferMap') -> do
+                let
+                    text = solutionText solution
+                    json' = solutionJSON uidIClaferMap' solution
+                forM_ ["ann -> \"Ann \\\"A\\\"\"", "joe -> \"Joe\"", "bob -> \"Bob\"", "small -> 0"] $ \line ->
+                    (line `isInfixOf` text) @? (name ++ " has " ++ line ++ ": " ++ text)
+                forM_ ["\"Ann \\\"A\\\"\"", "\"Joe\"", "\"Bob\"", "0"] $ \value ->
+                    (("\"value\":" ++ value) `isInfixOf` json') @? (name ++ " has the value " ++ value ++ ": " ++ json')
+            _ -> assertFailure "An instance"
+
 case_AlloyNamesOfUIDs :: Assertion
 case_AlloyNamesOfUIDs = do
     dir <- testDir "AlloyNamesOfUIDs"

@@ -2,6 +2,10 @@
 
 * For Clafer 0.7.1.
 
+* A clafer that inherits its reference to `string` shows its text, e.g., `a -> "x"` for `a : Named = "x"` with `abstract Named -> string`. It showed a number, `a -> 0` (gsdlab/clafer-java#406 in clafersg).
+
+* `--json` works for models with strings, e.g., `"value":"x"`. ClaferIG stopped with the error `Function addValue from JSONGenerator does not accept StringValues`.
+
 * GHC 9.8.4 is also supported: Hackage builds the package with it.
 
 * README: the `stack` command installs the current release, release tags instead of the former branch `develop`, and working links.

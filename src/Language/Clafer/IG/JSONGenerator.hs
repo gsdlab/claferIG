@@ -59,12 +59,25 @@ printClafer    uidIClaferMap'      (M.Clafer id _ value children) =
         addValue    Nothing                  object = object
         addValue    (Just (M.IntValue i))    object = addIntValue i object
         addValue    (Just (M.AliasValue a))  object = addStringValue (M.i_name a) object
-        addValue    (Just (M.StringValue _)) _      = error "Function addValue from JSONGenerator does not accept StringValues" -- Should never happen, string values are not generated yet
+        addValue    (Just (M.StringValue s)) object = addStringValue (unquote s) object
 
         completeClaferObject = addValue value basicClaferObject
 
         removeOrdinal :: String -> String
         removeOrdinal = takeWhile (/= '$')
+
+-- | The text of a string as it is written in the model, in quotes and with the escapes
+-- \" \\ \n \t
+unquote :: String -> String
+unquote ('"' : text) = go text
+    where
+    go "\""             = ""
+    go ('\\' : 'n' : rest) = '\n' : go rest
+    go ('\\' : 't' : rest) = '\t' : go rest
+    go ('\\' : c : rest)   = c : go rest
+    go (c : rest)          = c : go rest
+    go ""                = ""
+unquote text = text
 
 makeBasicClaferObject :: String -> String -> [String] -> [String] -> Integer -> Integer -> Object
 makeBasicClaferObject    ident'    uid'      super'      reference'   cardMin    cardMax  =
