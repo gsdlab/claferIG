@@ -1,17 +1,17 @@
 # Clafer Instance Generator
 
-##### v0.7.0
+##### v0.7.1
 
 [Clafer](http://clafer.org) is a powerful (equivalent to first-order predicate logic) yet lightweight structural modeling language. Despite simplicity and conciseness of Clafer, writing correct models remains challenging due to hard-to-predict interactions among all constraints expressed in the model.
 
 **Clafer instance generator** (ClaferIG) is an interactive tool that generates instances and counter examples of concrete clafers in a Clafer model. If the concrete clafers do not have contradicting constraints, the generator produces valid instance data. Otherwise, the generator produces an unsatisfiable core which included all contradicting constraints and generates a counter example by removing one constraint from the core. The generator can potentially produce many instances if the concrete clafers are not fully specialized. The generator produces different instances on-demand. With these capabilities, the instance generator can be used for debugging models: checking the consistency of the model and detecting under- and overconstraining of the model. The instance generator can also be used programmatically via API (the command line and interactive session interfaces only use the API).
 
-For more information, see [technical report](http://gsd.uwaterloo.ca/node/462).
+For more information, see [technical report](https://gsd.uwaterloo.ca/publications/view/462.html).
 
 ## Contributors
 
 * [Michał Antkiewicz](https://uwaterloo.ca/wise-lab/profiles/michal-antkiewicz), Main developer.
-* [Jimmy Liang](http://gsd.uwaterloo.ca/jliang), Original developer.
+* [Jimmy Liang](https://gsd.uwaterloo.ca/jliang.html), Original developer.
 * Luke Michael Brown, co-op student May-Aug 2013. Many improvements.
 
 ## Getting the Clafer Instance Generator
@@ -33,7 +33,7 @@ ClaferIG looks for the jars and `lib/` in the directory of its executable, after
 
 ### Installation from binaries
 
-Binary distributions of Clafer Tools (`clafer`, `claferIG`, and `chocosolver` with the jars they need; Linux x86-64 for the recent releases)
+Binary distributions of Clafer Tools (`clafer`, `claferIG`, and `clafersg` with the jars they need; Linux x86-64 for the recent releases)
 can be downloaded from [Clafer Tools - Binary Distributions](https://wiselab.uwaterloo.ca/clafer-tools-binary-distributions/).
 They include `alloyIG.jar`, `alloy6.2.0.jar`, and the optimized `lib/linux-x86_64/libminisatprover.so` and `lib/linux-x86_64/libminisat.so`.
 
@@ -49,7 +49,7 @@ Either way, the jars are installed separately, into the directory of the executa
 
 Dependencies
 
-* `ghc-9.6.7` or `ghc-9.12.5`
+* `ghc-9.6.7`, `ghc-9.8.4`, or `ghc-9.12.5`
 * `cabal-install-3.10.3` or newer
 
 1. Use [`ghcup`](https://www.haskell.org/ghcup/) to install `ghc` and `cabal`
@@ -65,10 +65,10 @@ Dependencies
 #### Installation using `stack`
 
 ClaferIG is not part of Stackage snapshots, so give the versions of both packages; their dependencies come from the snapshot.
-This release is tested with the snapshot `nightly-2026-11-11`:
+This release is tested with the snapshot `lts-25.3`:
 
 1. [Install `stack`](https://docs.haskellstack.org/en/stable/install_and_upgrade/)
-2. `stack install claferIG-0.5.8 clafer-0.5.8 --resolver nightly-2026-11-11`
+2. `stack install claferIG-0.7.1 clafer-0.7.1 --resolver lts-25.3`
 3. In `~/.local/bin` (``stack path --local-bin``), where the executable is copied, download the jars as in step 4 above.
 
 ### Installation from the source code
@@ -92,10 +92,10 @@ On Windows
 ### Important: branches must correspond
 
 All related projects are following the *simultaneous release model*.
-The branch `master` contains releases, whereas the branch `develop` contains code under development.
-When building the tools, the branches should match.
-Releases from branches 'master` are guaranteed to work well together.
-Development versions from branches `develop` should work well together but this might not always be the case.
+Releases are tagged with the same version number in the repositories of all the tools, and the branch `master`
+contains the latest release and the changes made since.
+When building the tools, check out the same release tag in all the repositories, or `master` in all of them.
+The releases are guaranteed to work well together.
 
 ### Building
 
@@ -111,7 +111,7 @@ Development versions from branches `develop` should work well together but this 
 1. execute `make install to=<target directory>`
 
 #### Note:
-> On Windows, use `/` with the `make` command instead of `\`, e.g., `make install to=/c/clafer-tools-0.5.4/`
+> On Windows, use `/` with the `make` command instead of `\`, e.g., `make install to=/c/clafer-tools/`
 
 
 ## Integration with text editors
@@ -129,7 +129,7 @@ Clafer Instance Generator can be used in interactive and batch modes, as well as
 (As printed by `claferIG --help`)
 
 ```
-ClaferIG v0.7.0.2026-12-31
+ClaferIG v0.7.1.2027-01-01
 
 claferig [OPTIONS] FILE
 
@@ -337,7 +337,7 @@ In the interactive mode, the users can invoke the following commands by pressing
 
 ```
 ------------------------------
-| ClaferIG v0.7.0.2026-12-31 |
+| ClaferIG v0.7.1.2027-01-01 |
 ------------------------------
 
 You can invoke the following commands as indicated by single quotes:

@@ -1,3 +1,11 @@
+##### ClaferIG Version 0.7.1, Unreleased
+
+* For Clafer 0.7.1.
+
+* GHC 9.8.4 is also supported: Hackage builds the package with it.
+
+* README: the `stack` command installs the current release, release tags instead of the former branch `develop`, and working links.
+
 ##### ClaferIG Version 0.7.0, Dec 31, 2026
 
 * Builds with GHC 9.12.5 (Stackage lts-25.3).
