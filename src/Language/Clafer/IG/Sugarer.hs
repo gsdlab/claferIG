@@ -98,7 +98,9 @@ sugarWithCensus    census    toUid useUids addTypes uidIClaferMap'   (ClaferMode
     sugarValue c  = if cType c == "string" then Just (StringValue (getString c)) else c_value c
 
 
-    cType (Clafer id _ _ _) = cTypeSolve $ getReference iclafer
+    -- the type of the clafer's reference, its own or else that of its nearest super with one
+    cType (Clafer id _ _ _) = cTypeSolve $ fromMaybe [] $ List.find (not . List.null) $
+        map getReference $ findHierarchy getSuper uidIClaferMap' iclafer
       where
         iclafer = fromMaybe (error $ "IClafer not found:" ++ i_name id) $ findIClafer uidIClaferMap' $ i_name id
 
