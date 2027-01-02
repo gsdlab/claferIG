@@ -1,4 +1,6 @@
-##### ClaferIG, Unreleased
+##### ClaferIG Version 0.7.1, Unreleased
+
+* For Clafer 0.7.1.
 
 * README: the `stack` command installs the current release, release tags instead of the former branch `develop`, and working links.
 

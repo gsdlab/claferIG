@@ -1,6 +1,6 @@
 # Clafer Instance Generator
 
-##### v0.7.0
+##### v0.7.1
 
 [Clafer](http://clafer.org) is a powerful (equivalent to first-order predicate logic) yet lightweight structural modeling language. Despite simplicity and conciseness of Clafer, writing correct models remains challenging due to hard-to-predict interactions among all constraints expressed in the model.
 
@@ -66,7 +66,7 @@ ClaferIG is not part of Stackage snapshots, so give the versions of both package
 This release is tested with the snapshot `lts-25.3`:
 
 1. [Install `stack`](https://docs.haskellstack.org/en/stable/install_and_upgrade/)
-2. `stack install claferIG-0.7.0 clafer-0.7.0 --resolver lts-25.3`
+2. `stack install claferIG-0.7.1 clafer-0.7.1 --resolver lts-25.3`
 3. In `~/.local/bin` (``stack path --local-bin``), where the executable is copied, download the jars as in step 4 above.
 
 ### Installation from the source code
@@ -127,7 +127,7 @@ Clafer Instance Generator can be used in interactive and batch modes, as well as
 (As printed by `claferIG --help`)
 
 ```
-ClaferIG v0.7.0.2026-12-31
+ClaferIG v0.7.1.2027-01-01
 
 claferig [OPTIONS] FILE
 
@@ -335,7 +335,7 @@ In the interactive mode, the users can invoke the following commands by pressing
 
 ```
 ------------------------------
-| ClaferIG v0.7.0.2026-12-31 |
+| ClaferIG v0.7.1.2027-01-01 |
 ------------------------------
 
 You can invoke the following commands as indicated by single quotes:
