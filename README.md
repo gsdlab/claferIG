@@ -57,7 +57,7 @@ Dependencies
 3. `cabal install claferIG --install-method=copy --installdir=<target directory>`
 4. In the `<target directory>`, execute
    * `curl -fsSL -o alloy6.2.0.jar https://github.com/AlloyTools/org.alloytools.alloy/releases/download/v6.2.0/org.alloytools.alloy.dist.jar`
-   * `curl -fsSL -O https://github.com/gsdlab/claferIG/raw/master/alloyIG.jar`
+   * `curl -fsSL -O https://github.com/gsdlab/claferIG/raw/main/alloyIG.jar`
 5. Add the `<target directory>` to your system path.
 
 `--install-method=copy` is needed: by default, `cabal install` puts a symbolic link into its `bin` directory, and ClaferIG would look for the jars in cabal's package store, where the link points.
@@ -92,9 +92,9 @@ On Windows
 ### Important: branches must correspond
 
 All related projects are following the *simultaneous release model*.
-Releases are tagged with the same version number in the repositories of all the tools, and the branch `master`
+Releases are tagged with the same version number in the repositories of all the tools, and the branch `main`
 contains the latest release and the changes made since.
-When building the tools, check out the same release tag in all the repositories, or `master` in all of them.
+When building the tools, check out the same release tag in all the repositories, or `main` in all of them.
 The releases are guaranteed to work well together.
 
 ### Building
