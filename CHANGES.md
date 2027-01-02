@@ -6,6 +6,8 @@
 
 * README: the `stack` command installs the current release, release tags instead of the former branch `develop`, and working links.
 
+* The default branch is now `main` instead of `master`. README: this fixes the download link of `alloyIG.jar`.
+
 ##### ClaferIG Version 0.7.0, Dec 31, 2026
 
 * Builds with GHC 9.12.5 (Stackage lts-25.3).
